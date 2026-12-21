@@ -169,4 +169,16 @@ class TestAccountService(TestCase):
         resp = self.client.get(f"{BASE_URL}/{account.id}")
         self.assertEqual(resp.status_code, status.HTTP_404_NOT_FOUND)
 
+    def test_method_not_allowed(self):
+        """It should not allow an illegal method call"""
+        resp = self.client.delete(BASE_URL)
+        self.assertEqual(resp.status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
+
+    def test_internal_server_error_handler(self):
+        """It should return a 500 response from the error handler"""
+        from service.common import error_handlers
+        with app.test_request_context():
+            _, code = error_handlers.internal_server_error("boom")
+        self.assertEqual(code, status.HTTP_500_INTERNAL_SERVER_ERROR)
+
     # ADD YOUR TEST CASES HERE ...
