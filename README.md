@@ -1,5 +1,7 @@
 # devops-capstone-project
 
+![Build Status](https://github.com/heikkipatsi/devops-capstone-project/actions/workflows/ci-build.yaml/badge.svg)
+
 DevOps Capstone Project for the IBM DevOps and Software Engineering Professional Certificate. A Customer Accounts microservice built with Python Flask using test-driven development, with continuous integration in GitHub Actions, security headers and CORS, containerized with Docker and deployed to Kubernetes/OpenShift with a Tekton CD pipeline.
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
